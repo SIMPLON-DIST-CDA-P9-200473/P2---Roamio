@@ -20,13 +20,11 @@
 
 ## Stack technique
 
-<!-- TODO : compléter -->
-
-| Couche      | Techno |
-| ----------- | ------ |
-| Front-end   | —      |
-| Back-end    | —      |
-| Base de données | —  |
+| Couche          | Techno                  |
+| --------------- | ----------------------- |
+| Front-end       | React (JavaScript)      |
+| Back-end        | Node.js + Express       |
+| Base de données | PostgreSQL              |
 
 ---
 
