@@ -2,13 +2,20 @@
 
 > Projet P2 — Simplon CDA (promo P9)
 
-<!-- TODO : décrire le projet en 2-3 phrases (le problème, pour qui, ce que fait l'appli) -->
+**Roamio** est une application web collaborative qui permet à plusieurs utilisateurs de **préparer, organiser et gérer un voyage ensemble** : voyages, participants et planning des activités, réunis sur une seule plateforme.
+
+> *Exemple : quatre amis organisent un voyage au Japon. Chacun rejoint le voyage, consulte le programme, ajoute des activités et participe à la préparation.*
+
+**Équipe :** 4 développeurs · **Durée :** 4 semaines
 
 ---
 
 ## Sommaire
 
+- [Fonctionnalités](#fonctionnalités)
 - [Stack technique](#stack-technique)
+- [Modèle de données](#modèle-de-données)
+- [Planning](#planning)
 - [Installation](#installation)
 - [Workflow Git](#workflow-git)
 - [Nomenclature des branches](#nomenclature-des-branches)
@@ -18,13 +25,67 @@
 
 ---
 
+## Fonctionnalités
+
+### MVP
+
+| Module | Ce que l'utilisateur peut faire |
+| ------ | ------------------------------- |
+| 🔐 **Authentification & profil** | Créer un compte, se connecter / déconnecter, modifier son profil (nom, e-mail). Accès limité aux voyages dont il est participant. Mots de passe stockés de façon sécurisée. |
+| ✈️ **Voyages** | Créer, consulter, modifier, supprimer un voyage (nom, destination, dates, description) selon ses permissions. Voir la durée et les participants. |
+| 👥 **Participants** | Ajouter un utilisateur existant, voir la liste, distinguer organisateur et membres, retirer un participant, quitter un voyage. |
+| 📅 **Planning** | Voir les journées du voyage, ajouter / modifier / supprimer une activité (titre, heure, lieu, description, catégorie), tri chronologique, filtre par journée. |
+
+### Bonus (uniquement si le MVP est terminé et stable)
+
+- 💰 **Budget prévisionnel** : budget total, dépenses estimées par catégorie, montant restant.
+- ✅ **Checklist collaborative** : tâches de préparation assignées, avec date limite et statut.
+- 🗳️ Sondages · 🗺️ Carte interactive · 💬 Commentaires · 💸 Partage des dépenses · 🌤️ Météo · 🔔 Notifications · 📄 Export PDF · ↕️ Drag & drop
+
+> **Priorité : un MVP cohérent, fonctionnel, sécurisé et maintenable, plutôt que beaucoup de fonctionnalités.**
+
+---
+
 ## Stack technique
 
-| Couche          | Techno                  |
-| --------------- | ----------------------- |
-| Front-end       | React (JavaScript)      |
-| Back-end        | Node.js + Express       |
-| Base de données | PostgreSQL              |
+| Couche              | Techno                                   |
+| ------------------- | ---------------------------------------- |
+| Front-end           | React (JavaScript)                       |
+| Back-end            | Node.js + Express (API REST)             |
+| Base de données     | PostgreSQL                               |
+| Accès aux données   | Prisma ORM *(à confirmer)*               |
+| Conteneurisation    | Docker / Docker Compose                  |
+| Tests               | Vitest / Jest, Supertest                 |
+| Documentation API   | Swagger / OpenAPI ou Postman             |
+| Maquettes           | Figma                                    |
+| Gestion de projet   | Trello (Kanban)                          |
+| Versioning          | Git / GitHub                             |
+
+---
+
+## Modèle de données
+
+Base relationnelle conçue avec la méthode **MERISE** (MCD → MLD → MPD).
+
+| Table               | Rôle                                                         | Périmètre |
+| ------------------- | ------------------------------------------------------------ | --------- |
+| `users`             | Comptes utilisateurs                                         | MVP       |
+| `trips`             | Voyages                                                      | MVP       |
+| `trip_participants` | Lien plusieurs-à-plusieurs users ↔ trips, avec le rôle (organisateur / membre) | MVP |
+| `activities`        | Activités du planning, rattachées à un voyage et une date    | MVP       |
+| `budget_items`      | Dépenses prévisionnelles                                     | Bonus     |
+| `tasks`             | Tâches de la checklist                                       | Bonus     |
+
+---
+
+## Planning
+
+| Semaine | Phase | Livrables principaux |
+| ------- | ----- | -------------------- |
+| 🟣 **S1** | Analyse & conception | Cahier des charges, user stories, Trello, maquettes Figma, dictionnaire de données, MCD / MLD / MPD, routes API prévisionnelles |
+| 🔵 **S2** | Back-end & API REST | Base PostgreSQL, endpoints CRUD (auth, voyages, participants, activités), documentation et collection de tests API |
+| 🟢 **S3** | Front-end React | Pages et composants, routes protégées, connexion à l'API, responsive |
+| 🟠 **S4** | Tests & finalisation | Tests unitaires, corrections, sécurité, Docker Compose, documentation, démo |
 
 ---
 
