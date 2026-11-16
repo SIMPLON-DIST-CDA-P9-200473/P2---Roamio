@@ -245,8 +245,9 @@ Closes #12
 
 ## Équipe
 
-<!-- TODO : compléter -->
-
-| Nom | Rôle | GitHub |
-| --- | ---- | ------ |
-|     |      |        |
+| Nom     | Rôle            | GitHub |
+| ------- | --------------- | ------ |
+| Ludwig  | Dev full-stack  | —      |
+| Cécile  | Dev full-stack  | —      |
+| Antoine | Dev full-stack  | —      |
+| Zoe     | Dev full-stack  | —      |
