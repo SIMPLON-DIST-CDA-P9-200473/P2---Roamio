@@ -216,4 +216,4 @@ Ce que fait la PR, en 1 à 3 lignes.
 | Antoine | Dev full-stack  | AUTH      | —      |
 | Ludwig  | Dev full-stack  | TRIP      | —      |
 | Zoe     | Dev full-stack  | MEMBER    | —      |
-| Cécile  | Dev full-stack  | Design System → PLAN | — |
+| Cécile  | Dev full-stack  | Design System → PLAN | https://github.com/cecilepardo |
