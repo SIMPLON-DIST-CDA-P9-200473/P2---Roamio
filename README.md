@@ -225,6 +225,8 @@ P2---Roamio/
 ├── .gitignore
 ├── .nvmrc
 ├── compose.yml
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -370,7 +372,19 @@ Résultat attendu :
 
 Si `nvm` n'est pas installé, consulter la [documentation officielle](https://github.com/nvm-sh/nvm).
 
-### 4. Installer les dépendances Frontend
+### 4. Installer les dépendances de la racine
+
+Le `package.json` à la racine centralise les commandes du projet (démarrage, tests, build, lint). Il utilise `concurrently` pour lancer le Backend et le Frontend en parallèle.
+
+Depuis la racine du projet :
+
+```bash
+npm ci
+```
+
+Cette commande installe uniquement les outils de la racine. Les dépendances Frontend et Backend s'installent séparément (étapes 5 et 6).
+
+### 5. Installer les dépendances Frontend
 
 Le Frontend utilise React, Vite et les bibliothèques de tests.
 
@@ -404,7 +418,7 @@ Revenir à la racine :
 cd ..
 ```
 
-### 5. Installer les dépendances Backend
+### 6. Installer les dépendances Backend
 
 Le Backend utilise Node.js, Express et PostgreSQL via `pg`.
 
@@ -434,7 +448,7 @@ Revenir à la racine :
 cd ..
 ```
 
-### 6. Configurer les variables d'environnement
+### 7. Configurer les variables d'environnement
 
 Roamio utilise deux fichiers `.env` :
 
@@ -443,7 +457,7 @@ Roamio utilise deux fichiers `.env` :
 
 Ces fichiers sont ignorés par Git et ne doivent pas être envoyés sur GitHub.
 
-**6.1. Configuration Docker**
+**7.1. Configuration Docker**
 
 Depuis la racine du projet :
 
@@ -459,7 +473,7 @@ POSTGRES_PASSWORD=change_me
 POSTGRES_DB=roamio
 ```
 
-**6.2. Configuration Backend**
+**7.2. Configuration Backend**
 
 Créer le fichier `backend/.env` :
 
@@ -485,7 +499,7 @@ Les valeurs `change_me` sont des exemples destinés au développement local. Cha
 
 > Si un volume PostgreSQL existe déjà, modifier `POSTGRES_PASSWORD` dans `.env` ne change pas automatiquement le mot de passe enregistré dans la base.
 
-### 7. Démarrer PostgreSQL avec Docker
+### 8. Démarrer PostgreSQL avec Docker
 
 Roamio utilise PostgreSQL `19.0` via Docker Compose.
 
@@ -524,7 +538,7 @@ Résultat attendu : PostgreSQL `19.0`.
 
 **Attention :** ne pas utiliser `docker compose down -v` sauf si la suppression des données PostgreSQL est volontaire.
 
-### 8. Démarrer le Backend
+### 9. Démarrer le Backend
 
 Vérifier que PostgreSQL est démarré avant de lancer le serveur Express.
 
@@ -559,7 +573,7 @@ Réponse attendue :
 }
 ```
 
-### 9. Démarrer le Frontend
+### 10. Démarrer le Frontend
 
 Ouvrir un autre terminal.
 
@@ -584,11 +598,17 @@ http://localhost:5173/
 
 **Important :** conserver les terminaux Frontend et Backend ouverts pendant le développement.
 
-### 10. Exécuter les tests
+### 11. Exécuter les tests
 
 Roamio utilise Vitest, React Testing Library, Supertest et Cypress.
 
-**10.1. Tests Frontend**
+Pour exécuter les tests Backend puis Frontend en une seule commande, depuis la racine :
+
+```bash
+npm test
+```
+
+**11.1. Tests Frontend**
 
 Depuis `frontend/` :
 
@@ -598,7 +618,7 @@ npm test
 
 Ces tests vérifient les composants React avec Vitest et React Testing Library.
 
-**10.2. Tests Backend**
+**11.2. Tests Backend**
 
 Depuis `backend/` :
 
@@ -608,7 +628,7 @@ npm test
 
 Ces tests vérifient notamment les endpoints de l'API avec Vitest et Supertest.
 
-**10.3. Tests End-to-End**
+**11.3. Tests End-to-End**
 
 Cypress permet de tester les parcours utilisateur dans le navigateur.
 
@@ -636,7 +656,22 @@ Pour exécuter les tests avec Chrome, si le navigateur est installé et reconnu 
 npx cypress run --browser chrome
 ```
 
-### 11. Commandes npm disponibles
+### 12. Commandes npm disponibles
+
+**Racine du projet**
+
+| Commande | Description |
+| --- | --- |
+| `npm run dev` | Démarrer PostgreSQL, puis le Backend et le Frontend en parallèle |
+| `npm run dev:backend` | Démarrer uniquement le Backend |
+| `npm run dev:frontend` | Démarrer uniquement le Frontend |
+| `npm run db:up` | Démarrer PostgreSQL et attendre qu'il soit prêt |
+| `npm run db:down` | Arrêter PostgreSQL en conservant les données |
+| `npm run db:status` | Afficher l'état du conteneur PostgreSQL |
+| `npm test` | Exécuter les tests Backend puis Frontend |
+| `npm run test:e2e` | Exécuter les tests Cypress |
+| `npm run build` | Générer le build du Frontend |
+| `npm run lint` | Vérifier le code Frontend avec ESLint |
 
 **Frontend — `frontend/`**
 
@@ -657,7 +692,7 @@ npx cypress run --browser chrome
 | `npm start` | Démarrer Express sans mode watch |
 | `npm test` | Exécuter les tests Vitest / Supertest |
 
-### 12. Vérification finale
+### 13. Vérification finale
 
 Après installation, vérifier les services :
 
@@ -667,7 +702,15 @@ Après installation, vérifier les services :
 | Backend Express | http://localhost:3000/api/health | JSON avec `status: "ok"` |
 | PostgreSQL | `127.0.0.1:55432` | Conteneur Docker `healthy` |
 
-Pour lancer Roamio au quotidien, utiliser trois terminaux :
+Pour lancer Roamio au quotidien, une seule commande suffit depuis la racine :
+
+```bash
+npm run dev
+```
+
+Elle démarre PostgreSQL, attend qu'il soit prêt, puis lance le Backend et le Frontend dans le même terminal. `Ctrl + C` arrête le Backend et le Frontend ; PostgreSQL reste démarré (`npm run db:down` pour l'arrêter).
+
+Il est aussi possible de lancer chaque service dans un terminal séparé :
 
 **Terminal 1 — PostgreSQL (racine)**
 
