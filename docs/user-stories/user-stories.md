@@ -1,7 +1,7 @@
 # User Stories (47)
 
 > Source : *Roamio_01 — 47 User Stories*, version alignée sur le MPD PostgreSQL (14/12/2026).
-> Les endpoints cités sont détaillés dans [api.md](api.md). Les tables et colonnes dans [data-model.md](data-model.md).
+> Les endpoints cités sont détaillés dans [api.md](../api.md). Les tables et colonnes dans [data-model.md](../data-model.md).
 
 ## Sommaire
 
@@ -25,7 +25,7 @@
 - **Multidevise** : hors MVP côté Frontend (BUDG-04 supprimée) ; les colonnes SQL restent.
 - **Permissions** d'édition / suppression des éléments, dépenses et remboursements : à arbitrer.
 
-Chaque US se traite en une carte Trello `[US-ID] Titre` et une branche (voir [conventions.md](conventions.md)). Calendrier indicatif du document source : Backend en semaine 2, Frontend en semaine 3.
+Chaque US se traite en une carte Trello `[US-ID] Titre` et une branche (voir [conventions.md](../conventions.md)). Calendrier indicatif du document source : Backend en semaine 2, Frontend en semaine 3.
 
 ---
 
