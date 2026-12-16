@@ -1,0 +1,144 @@
+/*
+ * Roamio — Design tokens
+ * Source : Figma « Roamio — Design System / Maquettes » (page Foundations).
+ * Les noms reprennent la « code syntax » des variables Figma.
+ *
+ * Thème : clair par défaut, sombre selon le système.
+ * Forcer un thème : <html data-theme="light"> ou <html data-theme="dark">.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Primitives (ne pas utiliser directement dans les composants) ---------- */
+  --leaf-50: #eafbf1;
+  --leaf-100: #c9f4db;
+  --leaf-300: #6fdda0;
+  --leaf-500: #1faa5e;
+  --leaf-600: #15884b;
+  --leaf-700: #117a45;
+  --leaf-900: #0f3524;
+
+  --sunset-50: #fff2e8;
+  --sunset-100: #ffdcc2;
+  --sunset-300: #ffae73;
+  --sunset-500: #ff6108;
+  --sunset-700: #b9500f;
+  --sunset-900: #3a2112;
+
+  --coral-100: #ffe1de;
+  --coral-400: #ff7a6b;
+  --coral-600: #c33123;
+  --coral-900: #3b1714;
+
+  --sand-0: #ffffff;
+  --sand-50: #faf8f2;
+  --sand-100: #f2eee3;
+  --sand-200: #e6e0d1;
+  --sand-400: #a9a493;
+  --sand-600: #66675b;
+  --sand-900: #1a2620;
+
+  --night-950: #0c1511;
+  --night-900: #121e19;
+  --night-850: #182720;
+  --night-800: #1f3129;
+  --night-700: #2a4035;
+
+  /* ---------- Couleurs sémantiques : light-dark(clair, sombre) ---------- */
+
+  /* Fonds */
+  --color-bg-app: light-dark(var(--sand-50), var(--night-950));
+  --color-bg-card: light-dark(var(--sand-0), var(--night-900));
+  --color-bg-subtle: light-dark(var(--sand-100), var(--night-850));
+  --color-bg-track: light-dark(var(--sand-200), var(--night-800));
+
+  /* Primaire (vert) : actions principales, succès */
+  --color-bg-primary: light-dark(var(--leaf-600), var(--leaf-500));
+  --color-bg-primary-soft: light-dark(var(--leaf-50), var(--leaf-900));
+
+  /* Secondaire (orange) : remboursements, actions secondaires mises en avant */
+  --color-bg-secondary: var(--sunset-500);
+  --color-bg-secondary-soft: light-dark(var(--sunset-50), var(--sunset-900));
+
+  /* Danger (rouge) : suppressions, erreurs */
+  --color-bg-danger: var(--coral-600);
+  --color-bg-danger-soft: light-dark(var(--coral-100), var(--coral-900));
+
+  /* Texte */
+  --color-text-default: light-dark(var(--sand-900), var(--sand-50));
+  --color-text-muted: light-dark(var(--sand-600), var(--sand-400));
+  --color-text-on-color: var(--sand-0);
+  --color-text-primary: light-dark(var(--leaf-700), var(--leaf-300));
+  --color-text-secondary: light-dark(var(--sunset-700), var(--sunset-300));
+  --color-text-danger: light-dark(var(--coral-600), var(--coral-400));
+
+  /* Icônes */
+  --color-icon-primary: light-dark(var(--leaf-600), var(--leaf-300));
+  --color-icon-muted: light-dark(var(--sand-400), var(--sand-600));
+
+  /* ---------- Dégradés ---------- */
+  --gradient-leaf: linear-gradient(135deg, #2ba968 0%, #1fa75d 62%, #16997a 100%);
+  --gradient-sunset: linear-gradient(135deg, #f66a00 0%, #ff6108 60%, #f5684c 100%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    light-dark(#dff7e8, #143a28) 0%,
+    light-dark(#d3f1ec, #0f2a22) 60%,
+    light-dark(#e4f5dd, #112b30) 100%
+  );
+
+  /* ---------- Typographie ---------- */
+  --font-heading: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  /* À utiliser avec la propriété raccourcie : font: var(--text-h1); */
+  --text-display: 600 34px / 38px var(--font-heading);
+  --text-h1: 600 26px / 32px var(--font-heading);
+  --text-h2: 600 20px / 26px var(--font-heading);
+  --text-h3: 500 17px / 22px var(--font-heading);
+  --text-body: 400 15px / 22px var(--font-body);
+  --text-body-strong: 700 15px / 22px var(--font-body);
+  --text-body-small: 600 13px / 18px var(--font-body);
+  --text-label-button: 700 19px / 24px var(--font-heading);
+  --text-label-tag: 800 11px / 14px var(--font-body);
+  --text-number-stat: 700 22px / 26px var(--font-heading);
+
+  --letter-spacing-display: -0.4px;
+  --letter-spacing-h1: -0.2px;
+  --letter-spacing-label-button: 0.2px;
+  --letter-spacing-label-tag: 0.6px;
+
+  /* ---------- Espacements ---------- */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+
+  /* ---------- Rayons ---------- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* ---------- Ombres (teintées, jamais de bordure) ---------- */
+  --shadow-card: 0 6px 18px -4px rgb(26 58 42 / 0.08);
+  --shadow-pop: 0 6px 14px -4px rgb(17 122 69 / 0.28);
+  --shadow-float: 0 12px 28px -6px rgb(12 21 17 / 0.14);
+
+  /* Texte blanc sur vert ou orange : à combiner avec --text-label-button (gros texte WCAG, 3:1) */
+  --shadow-text-on-primary: 0 1px 2px rgb(11 92 51 / 0.55);
+  --shadow-text-on-secondary: 0 1px 2px rgb(143 58 6 / 0.55);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

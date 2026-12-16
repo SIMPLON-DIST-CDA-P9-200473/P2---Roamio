@@ -36,6 +36,7 @@
 | [docs/planning/planning.md](docs/planning/planning.md) | Rétro-planning des 3 sprints, responsabilités et Definition of Done |
 | [docs/conventions/conventions.md](docs/conventions/conventions.md) | Nommage des cartes Trello, branches, commits et Pull Requests |
 | [docs/maquettes/wireframes.md](docs/maquettes/wireframes.md) | Les 18 écrans des wireframes V1 et leurs User Stories |
+| [docs/design-system/design-system.md](docs/design-system/design-system.md) | Design System : palette, contraste, typographie, espacements et tokens CSS |
 
 ---
 
