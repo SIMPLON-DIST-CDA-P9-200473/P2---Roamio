@@ -23,6 +23,7 @@ On garde les identifiants du cahier des charges. Pas d'identifiant concurrent (e
 | Remboursements | `SETTLE` | `SETTLE-01` |
 | Design System | `DS` | `DS-01` |
 | Initialisation / config | `SETUP` | `SETUP-01` |
+| Conception (analyse, Merise, documentation) | `CONC` | `CONC-01` |
 
 > Les trous de numérotation (`AUTH-06`, `AUTH-07`, `TRIP-06`, `BUDG-04` supprimées) sont conservés. **On ne renumérote pas.**
 
@@ -113,14 +114,30 @@ Ce que fait la PR, en 1 à 3 lignes.
 ## Captures (si l'interface change)
 ```
 
-## 6. Exceptions : Design System et configuration
+## 6. Exceptions : Design System, configuration et conception
 
 | Objet | Carte Trello | Branche | Commit |
 | --- | --- | --- | --- |
 | Design tokens | `[DS-01] Définir la charte graphique` | `feat/ds-01/design-tokens` | `feat(ds): [DS-01] Add design tokens` |
 | Composants UI | `[DS-02] Créer les composants réutilisables` | `feat/ds-02/ui-components` | `feat(ds): [DS-02] Add UI components` |
+| Maquettes | `[DS-03] Réaliser les maquettes` | — (Figma) | — |
 | Initialisation | `[SETUP-01] Initialiser le projet` | `chore/setup-01/project-init` | `chore(setup): [SETUP-01] Initialize project` |
 | Base de données | `[SETUP-02] Configurer PostgreSQL` | `chore/setup-02/database-config` | `chore(setup): [SETUP-02] Configure database` |
+| Gestion de projet | `[SETUP-03] Configurer le tableau Trello` | `docs/setup-03/…` si la doc change | `docs(setup): [SETUP-03] …` |
+
+Les cartes de la phase de conception utilisent le préfixe `CONC` :
+
+| Carte Trello | Livrable |
+| --- | --- |
+| `[CONC-01] Rédiger le cahier des charges` | Cahier des charges |
+| `[CONC-02] Rédiger les user stories` | [user-stories.md](../user-stories/user-stories.md) |
+| `[CONC-03] Créer le dictionnaire de données` | Dictionnaire de données |
+| `[CONC-04] Réaliser le MCD` | MCD |
+| `[CONC-05] Réaliser le MLD` | MLD |
+| `[CONC-06] Réaliser le MPD` | [data-model.md](../merise/data-model.md) |
+| `[CONC-07] Documenter les routes REST prévisionnelles` | [api.md](../api/api.md) |
+
+Une modification de ces documents suit le format habituel : branche `docs/conc-02/…`, commit `docs(conc): [CONC-02] …`.
 
 ## 7. Exemple complet : AUTH-01
 

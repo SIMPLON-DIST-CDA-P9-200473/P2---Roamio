@@ -789,7 +789,7 @@ Détail complet : [Conventions](docs/conventions/conventions.md).
 
 Types : `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `chore`, `ci`.
 
-Hors User Stories : `DS-xx` (Design System) et `SETUP-xx` (initialisation, configuration), ex. `chore/setup-01/project-init`.
+Hors User Stories : `DS-xx` (Design System), `SETUP-xx` (initialisation, configuration) et `CONC-xx` (conception), ex. `chore/setup-01/project-init`.
 
 ---
 
