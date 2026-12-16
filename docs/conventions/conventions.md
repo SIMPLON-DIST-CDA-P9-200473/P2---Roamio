@@ -61,7 +61,7 @@ fix/auth-01/email-validation
 
 La branche `feat/auth-01/user-registration` contient le formulaire React, l'endpoint Express, les validations et les tests.
 
-Workflow : voir [Workflow Git](../README.md#workflow-git).
+Workflow : voir [Workflow Git](../../README.md#workflow-git).
 
 ## 4. Messages de commit
 

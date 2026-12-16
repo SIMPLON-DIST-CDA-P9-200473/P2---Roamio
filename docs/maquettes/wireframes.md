@@ -2,7 +2,7 @@
 
 > Source : *Roamio — Wireframes V1* (18 écrans, mobile).
 >
-> ⚠️ Les annotations des maquettes utilisent une **ancienne numérotation** (`F-xx`, `US-xx`, `RG-xx`, `ENF-xx`). La colonne « US actuelles » fait le lien avec les [47 User Stories](user-stories.md).
+> ⚠️ Les annotations des maquettes utilisent une **ancienne numérotation** (`F-xx`, `US-xx`, `RG-xx`, `ENF-xx`). La colonne « US actuelles » fait le lien avec les [47 User Stories](../user-stories.md).
 
 ## Navigation
 
