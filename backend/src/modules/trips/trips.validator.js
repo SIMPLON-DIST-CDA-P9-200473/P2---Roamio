@@ -19,14 +19,15 @@ function isValidDate(value) {
 
 function validateText(body, field, { required, max }, value, errors) {
     const raw = body[field];
+    const isBlank = typeof raw === 'string' && raw.trim() === '';
 
-    if (raw === undefined || raw === null || raw === '') {
+    if (raw === undefined || raw === null || isBlank) {
         if (required) errors[field] = 'Champ obligatoire.';
         else if (raw !== undefined) value[field] = null;
         return;
     }
-    if (typeof raw !== 'string' || raw.trim() === '') {
-        errors[field] = 'Doit être un texte non vide.';
+    if (typeof raw !== 'string') {
+        errors[field] = 'Doit être un texte.';
         return;
     }
     if (raw.trim().length > max) {
@@ -80,7 +81,8 @@ export function validateCreateTrip(body = {}) {
             errors.budget_total_amount = 'Doit être supérieur ou égal à 0.';
         } else if (budget > MAX_BUDGET) {
             errors.budget_total_amount = 'Montant trop élevé.';
-        } else if (Math.round(budget * 100) !== budget * 100) {
+        } else if (Math.abs(budget * 100 - Math.round(budget * 100)) > 1e-6) {
+            // Tolerance needed: in JS, 1.15 * 100 = 114.99999999999999.
             errors.budget_total_amount = '2 décimales maximum.';
         } else {
             value.budget_total_amount = budget;

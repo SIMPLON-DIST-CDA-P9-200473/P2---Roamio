@@ -11,6 +11,7 @@ export async function createTrip(tripData, userId) {
     // A transaction lives on ONE connection: take a client from the pool
     // (pool.query could run each query on a different connection).
     const client = await pool.connect();
+    let brokenConnection = false;
 
     try {
         await client.query('BEGIN');
@@ -21,10 +22,16 @@ export async function createTrip(tripData, userId) {
         await client.query('COMMIT');
         return { trip, participation };
     } catch (error) {
-        await client.query('ROLLBACK');
-        throw error; // passed on to the errorHandler
+        try {
+            await client.query('ROLLBACK');
+        } catch {
+            // The connection itself is broken: tell the pool to discard it.
+            brokenConnection = true;
+        }
+        throw error; // the ORIGINAL error is passed on to the errorHandler
     } finally {
         // Always give the connection back, otherwise the pool runs dry.
-        client.release();
+        // release(true) destroys it instead of reusing a dead connection.
+        client.release(brokenConnection);
     }
 }

@@ -8,7 +8,8 @@ const app = express();
 app.use(express.json());
 
 // TEMPORARY: fake authentication until the AUTH module is merged.
-if (process.env.NODE_ENV !== 'production') {
+// Explicit opt-in: off unless ENABLE_DEV_AUTH=true, so a deployment is safe by default.
+if (process.env.ENABLE_DEV_AUTH === 'true') {
     app.use(devAuth);
 }
 

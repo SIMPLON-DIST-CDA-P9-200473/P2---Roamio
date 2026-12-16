@@ -56,6 +56,19 @@ describe('validateCreateTrip (TRIP-01)', () => {
         expect(errors).toEqual({ budget_total_amount: 'Doit être supérieur ou égal à 0.' });
     });
 
+    it('accepts budgets with 2 decimals despite floating-point rounding', () => {
+        for (const budget of [1.15, 0.29, 600.15, 1234.56]) {
+            expect(validateCreateTrip({ ...validTrip, budget_total_amount: budget }).errors).toBeNull();
+        }
+    });
+
+    it('treats a blank optional description as null', () => {
+        const { value, errors } = validateCreateTrip({ ...validTrip, trip_description: '   ' });
+
+        expect(errors).toBeNull();
+        expect(value.trip_description).toBeNull();
+    });
+
     it('rejects a budget with more than 2 decimals', () => {
         const { errors } = validateCreateTrip({ ...validTrip, budget_total_amount: 10.555 });
 

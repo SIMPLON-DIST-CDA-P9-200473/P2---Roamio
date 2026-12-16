@@ -24,6 +24,11 @@ export function errorHandler(err, req, res, next) {
         return res.status(400).json({ error: { code: 'BAD_REQUEST', message: 'JSON invalide.' } });
     }
 
+    // Other client errors raised by Express (body too large 413, bad charset 415...).
+    if (err.expose && err.status >= 400 && err.status < 500) {
+        return res.status(err.status).json({ error: { code: 'BAD_REQUEST', message: err.message } });
+    }
+
     const pgError = PG_ERRORS[err.code];
     if (pgError) {
         const [status, code, message] = pgError;

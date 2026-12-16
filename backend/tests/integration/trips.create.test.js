@@ -7,6 +7,9 @@ vi.mock('../../src/modules/trips/trips.service.js', () => ({
     createTrip: vi.fn(),
 }));
 
+// Enables the temporary X-User-Id authentication (read when app.js loads).
+process.env.ENABLE_DEV_AUTH = 'true';
+
 const { default: app } = await import('../../src/app.js');
 const tripsService = await import('../../src/modules/trips/trips.service.js');
 
@@ -89,6 +92,15 @@ describe('POST /api/trips (TRIP-01)', () => {
 
         expect(response.status).toBe(400);
         expect(response.body.error.code).toBe('BAD_REQUEST');
+    });
+
+    it('413 (not 500) when the body is too large', async () => {
+        const response = await request(app)
+            .post('/api/trips')
+            .set('X-User-Id', USER_ID)
+            .send({ ...validTrip, trip_description: 'x'.repeat(200_000) });
+
+        expect(response.status).toBe(413);
     });
 
     it('409 when PostgreSQL reports a unique constraint violation', async () => {

@@ -63,6 +63,17 @@ describe('tripsService.createTrip (TRIP-01)', () => {
         const sqls = client.query.mock.calls.map(([sql]) => sql);
         expect(sqls).toContain('ROLLBACK');
         expect(sqls).not.toContain('COMMIT');
-        expect(client.release).toHaveBeenCalledOnce();
+        expect(client.release).toHaveBeenCalledWith(false);
+    });
+
+    it('keeps the original error and discards the connection if ROLLBACK fails', async () => {
+        client.query.mockImplementation(async (sql) => {
+            if (sql.includes('INSERT INTO trip')) throw new Error('original error');
+            if (sql === 'ROLLBACK') throw new Error('Connection terminated');
+            return { rows: [] };
+        });
+
+        await expect(createTrip(tripData, USER_ID)).rejects.toThrow('original error');
+        expect(client.release).toHaveBeenCalledWith(true);
     });
 });

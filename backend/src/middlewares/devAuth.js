@@ -2,7 +2,7 @@
  * TEMPORARY - to be removed once AUTH (session or JWT) is merged.
  *
  * Lets us test private routes before AUTH exists: the `X-User-Id` header
- * gives the id of the "logged-in" user. Never mounted in production (see app.js).
+ * gives the id of the "logged-in" user. Only mounted if ENABLE_DEV_AUTH=true (see app.js).
  */
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
