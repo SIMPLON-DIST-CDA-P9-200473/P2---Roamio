@@ -40,7 +40,7 @@ Palette volontairement restreinte : **primaire (vert)**, **secondaire (orange)**
 | `--color-text-secondary` | `#B9500F` | `#FFAE73` | Texte orange |
 | `--color-text-danger` | `#C33123` | `#FF7A6B` | Erreurs |
 | `--color-icon-primary` | `#15884B` | `#6FDDA0` | Icônes actives |
-| `--color-icon-muted` | `#A9A493` | `#66675B` | Icônes inactives |
+| `--color-icon-muted` | `#908973` | `#908973` | Icônes inactives (≥ 3:1 sur tous les fonds) |
 
 Les primitives (`--leaf-*`, `--sunset-*`, `--coral-*`, `--sand-*`, `--night-*`) ne s'utilisent **pas** directement dans les composants : toujours passer par un token sémantique.
 

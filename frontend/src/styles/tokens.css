@@ -42,6 +42,7 @@
   --sand-100: #f2eee3;
   --sand-200: #e6e0d1;
   --sand-400: #a9a493;
+  --sand-500: #908973;
   --sand-600: #66675b;
   --sand-700: #59594f;
   --sand-900: #1a2620;
@@ -82,7 +83,7 @@
 
   /* Icônes */
   --color-icon-primary: light-dark(var(--leaf-600), var(--leaf-300));
-  --color-icon-muted: light-dark(var(--sand-400), var(--sand-600));
+  --color-icon-muted: var(--sand-500);
 
   /* Contours et focus : bordure invisible en standard, mais toujours déclarée
      (border: 1px solid var(--color-border-default)) pour réapparaître en contraste
