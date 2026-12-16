@@ -11,6 +11,7 @@
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:status": "docker compose ps",
+    "db:migrate": "npm run db:up && docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U roamio -d roamio < database/migrations/001_init_schema_roamio.sql && docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U roamio -d roamio < database/migrations/002_fix_transport_seats_constraint.sql",
     "test": "npm run test:backend && npm run test:frontend",
     "test:frontend": "npm test --prefix frontend",
     "test:backend": "npm test --prefix backend",
