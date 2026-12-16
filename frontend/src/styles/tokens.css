@@ -5,6 +5,9 @@
  *
  * Thème : clair par défaut, sombre selon le système.
  * Forcer un thème : <html data-theme="light"> ou <html data-theme="dark">.
+ *
+ * Contraste : standard par défaut, renforcé si le système le demande
+ * (prefers-contrast: more). Forcer : <html data-contrast="more"> ou "standard".
  */
 
 :root {
@@ -17,6 +20,7 @@
   --leaf-500: #1faa5e;
   --leaf-600: #15884b;
   --leaf-700: #117a45;
+  --leaf-800: #0e663a;
   --leaf-900: #0f3524;
 
   --sunset-50: #fff2e8;
@@ -24,11 +28,13 @@
   --sunset-300: #ffae73;
   --sunset-500: #ff6108;
   --sunset-700: #b9500f;
+  --sunset-800: #9c3800;
   --sunset-900: #3a2112;
 
   --coral-100: #ffe1de;
   --coral-400: #ff7a6b;
   --coral-600: #c33123;
+  --coral-800: #a72a1e;
   --coral-900: #3b1714;
 
   --sand-0: #ffffff;
@@ -37,6 +43,7 @@
   --sand-200: #e6e0d1;
   --sand-400: #a9a493;
   --sand-600: #66675b;
+  --sand-700: #59594f;
   --sand-900: #1a2620;
 
   --night-950: #0c1511;
@@ -76,6 +83,15 @@
   /* Icônes */
   --color-icon-primary: light-dark(var(--leaf-600), var(--leaf-300));
   --color-icon-muted: light-dark(var(--sand-400), var(--sand-600));
+
+  /* Contours et focus : bordure invisible en standard, mais toujours déclarée
+     (border: 1px solid var(--color-border-default)) pour réapparaître en contraste
+     renforcé et dans le mode « Contraste élevé » de Windows (forced-colors). */
+  --color-border-default: transparent;
+  --color-focus-ring: light-dark(var(--leaf-700), var(--leaf-300));
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --link-decoration: none;
 
   /* ---------- Dégradés ---------- */
   --gradient-leaf: linear-gradient(135deg, #2ba968 0%, #1fa75d 62%, #16997a 100%);
@@ -141,4 +157,68 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+/*
+ * ---------- Contraste renforcé ----------
+ * Clair : texte blanc sur fonds foncés (7:1). Sombre : texte noir sur fonds vifs (≥ 7:1).
+ * Couleurs unies au lieu des dégradés, bordures visibles, focus épais, liens soulignés.
+ * Les deux blocs ci-dessous doivent rester identiques.
+ */
+:root[data-contrast='more'] {
+  --color-bg-primary: light-dark(var(--leaf-800), var(--leaf-500));
+  --color-bg-secondary: light-dark(var(--sunset-800), var(--sunset-500));
+  --color-bg-danger: light-dark(var(--coral-800), var(--coral-400));
+
+  --color-text-default: light-dark(var(--sand-900), var(--sand-0));
+  --color-text-muted: light-dark(var(--sand-700), var(--sand-400));
+  --color-text-on-color: light-dark(var(--sand-0), var(--night-950));
+  --color-text-primary: light-dark(var(--leaf-800), var(--leaf-300));
+  --color-text-secondary: light-dark(var(--sunset-800), var(--sunset-300));
+  --color-text-danger: light-dark(var(--coral-800), var(--coral-400));
+
+  --color-icon-primary: light-dark(var(--leaf-800), var(--leaf-300));
+  --color-icon-muted: light-dark(var(--sand-600), var(--sand-400));
+
+  --color-border-default: light-dark(var(--sand-600), var(--sand-400));
+  --focus-ring-width: 4px;
+  --focus-ring-offset: 3px;
+  --link-decoration: underline;
+
+  --gradient-leaf: linear-gradient(var(--color-bg-primary), var(--color-bg-primary));
+  --gradient-sunset: linear-gradient(var(--color-bg-secondary), var(--color-bg-secondary));
+  --gradient-hero: linear-gradient(var(--color-bg-subtle), var(--color-bg-subtle));
+
+  --shadow-text-on-primary: none;
+  --shadow-text-on-secondary: none;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast='standard']) {
+    --color-bg-primary: light-dark(var(--leaf-800), var(--leaf-500));
+    --color-bg-secondary: light-dark(var(--sunset-800), var(--sunset-500));
+    --color-bg-danger: light-dark(var(--coral-800), var(--coral-400));
+
+    --color-text-default: light-dark(var(--sand-900), var(--sand-0));
+    --color-text-muted: light-dark(var(--sand-700), var(--sand-400));
+    --color-text-on-color: light-dark(var(--sand-0), var(--night-950));
+    --color-text-primary: light-dark(var(--leaf-800), var(--leaf-300));
+    --color-text-secondary: light-dark(var(--sunset-800), var(--sunset-300));
+    --color-text-danger: light-dark(var(--coral-800), var(--coral-400));
+
+    --color-icon-primary: light-dark(var(--leaf-800), var(--leaf-300));
+    --color-icon-muted: light-dark(var(--sand-600), var(--sand-400));
+
+    --color-border-default: light-dark(var(--sand-600), var(--sand-400));
+    --focus-ring-width: 4px;
+    --focus-ring-offset: 3px;
+    --link-decoration: underline;
+
+    --gradient-leaf: linear-gradient(var(--color-bg-primary), var(--color-bg-primary));
+    --gradient-sunset: linear-gradient(var(--color-bg-secondary), var(--color-bg-secondary));
+    --gradient-hero: linear-gradient(var(--color-bg-subtle), var(--color-bg-subtle));
+
+    --shadow-text-on-primary: none;
+    --shadow-text-on-secondary: none;
+  }
 }

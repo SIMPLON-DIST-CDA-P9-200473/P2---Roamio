@@ -2,6 +2,7 @@
 
 > Source : Figma *Roamio — Design System / Maquettes*, page **Foundations**.
 > Code : [`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css).
+> Aperçu interactif : `npm run dev`, puis http://localhost:5173/design-system.html (couleurs, boutons, exemples, typographie, dans chaque thème et contraste).
 
 Univers « nature × jeu vidéo » : aplats et dégradés teinte sur teinte, ombres teintées, **aucune bordure**.
 
@@ -60,6 +61,8 @@ Le texte blanc sur vert ou orange n'atteint pas 4,5:1. Règle retenue :
 - Les libellés blancs sur vert ou orange utilisent **`--text-label-button` (19 px Bold)**, considéré comme « gros texte » par les WCAG : un contraste de **3:1** suffit, et il est respecté.
 - On ajoute une **ombre de lisibilité** : `--shadow-text-on-primary` (sur vert) ou `--shadow-text-on-secondary` (sur orange). Elle améliore la lecture mais ne compte pas dans le calcul WCAG.
 - Le rouge `--color-bg-danger` atteint 5,5:1 avec le blanc : pas de contrainte de taille.
+- Toujours déclarer `border: 1px solid var(--color-border-default)` sur les cartes, boutons et champs : la bordure est transparente en standard, mais devient visible en contraste renforcé et dans le mode « Contraste élevé » de Windows.
+- Focus clavier : `outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset);`.
 
 ```css
 .button--secondary {
@@ -70,6 +73,28 @@ Le texte blanc sur vert ou orange n'atteint pas 4,5:1. Règle retenue :
   text-shadow: var(--shadow-text-on-secondary);
 }
 ```
+
+### Mode « contraste renforcé »
+
+Un troisième réglage, indépendant du thème, pour les personnes qui en ont besoin. Il est reconnu par les WCAG (technique G174) et par le RGAA (critère 3.2 : « un mécanisme permet d'afficher le texte avec un contraste suffisant »).
+
+| Activation | Comment |
+| --- | --- |
+| Automatique | Préférence système `prefers-contrast: more` (macOS, iOS, Windows, Android) |
+| Manuelle | `<html data-contrast="more">` (à mémoriser côté app) ; `data-contrast="standard"` force le mode standard |
+
+| Élément | Standard | Contraste renforcé |
+| --- | --- | --- |
+| Fonds vert / orange / rouge (clair) | `#15884B` / `#FF6108` / `#C33123` | `#0E663A` / `#9C3800` / `#A72A1E` (texte blanc 7:1) |
+| Fonds vert / orange / rouge (sombre) | texte blanc | texte foncé `#0C1511` (≥ 6:1) |
+| Texte vert / orange / rouge / gris (clair) | `#117A45` / `#B9500F` / `#C33123` / `#66675B` | `#0E663A` / `#9C3800` / `#A72A1E` / `#59594F` (≈ 7:1) |
+| Dégradés | Leaf, Sunset, Hero | Couleurs unies |
+| Ombres sur le texte | oui | non |
+| Bordures | transparentes | visibles (≥ 5:1) |
+| Focus | 3 px, décalé de 2 px | 4 px, décalé de 3 px |
+| Liens (`--link-decoration`) | non soulignés | soulignés |
+
+Toutes les combinaisons texte / fond atteignent au moins **4,5:1** dans ce mode.
 
 ---
 
