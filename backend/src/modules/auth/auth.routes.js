@@ -4,7 +4,23 @@ import rateLimit from 'express-rate-limit';
 
 const router = Router();
 
+const registerLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 heure
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => {
+        res.status(429).json({
+            error: {
+                code: 'TOO_MANY_REQUESTS',
+                message: 'Trop de tentatives d’inscription. Réessaie dans une heure.',
+            },
+        });
+    },
+});
+
 const loginLimiter = rateLimit({
+    skipSuccessfulRequests: true,
     windowMs: 15 * 60 * 1000, // 15 minutes
     limit: 5,                 // 5 requêtes par fenêtre
     standardHeaders: true,
@@ -19,7 +35,7 @@ const loginLimiter = rateLimit({
     },
 });
 
-router.post('/register', register);
-router.post('/login',  loginLimiter , login);
+router.post('/register', registerLimiter, register);
+router.post('/login', loginLimiter , login);
 
 export default router;

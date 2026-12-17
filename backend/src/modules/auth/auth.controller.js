@@ -1,5 +1,5 @@
 import { validationError } from '../../utils/AppError.js';
-import { validateRegister } from './auth.validator.js';
+import { validateRegister , validateLogin } from './auth.validator.js';
 import * as authService from './auth.service.js';
 
 export async function register(req, res) {
@@ -18,20 +18,13 @@ export async function register(req, res) {
 }
 
 export async function login(req, res) {
-    const { user_email, password } = req.body;
+    const { value, errors } = validateLogin(req.body);
 
-    if (
-        typeof user_email !== 'string' ||
-        !user_email.trim() ||
-        typeof password !== 'string' ||
-        !password
-    ) {
-        return res.status(400).json({
-            message: 'Tous les champs sont obligatoires.',
-        });
+    if (errors) {
+        throw validationError(errors);
     }
 
-    const result = await authService.login({ user_email, password });
+    const result = await authService.login(value);
 
     res.cookie('token', result.token, {
         httpOnly: true,

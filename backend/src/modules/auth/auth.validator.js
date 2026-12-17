@@ -66,3 +66,36 @@ export function validateRegister(body = {}) {
     errors: Object.keys(errors).length > 0 ? errors : null,
   };
 }
+export function validateLogin(body = {}) {
+  const value = {};
+  const errors = {};
+
+  const rawEmail = body.user_email;
+
+  if (typeof rawEmail !== "string" || rawEmail.trim() === "") {
+    errors.user_email = "Champ obligatoire et doit être un texte.";
+  } else {
+    const email = rawEmail.trim().toLowerCase();
+
+    if (email.length > 254) {
+      errors.user_email = "254 caractères maximum.";
+    } else if (!EMAIL_REGEX.test(email)) {
+      errors.user_email = "Adresse e-mail invalide.";
+    } else {
+      value.user_email = email;
+    }
+  }
+
+  const { password } = body;
+
+  if (typeof password !== "string" || password.length === 0) {
+    errors.password = "Champ obligatoire et doit être un texte.";
+  } else {
+    value.password = password;
+  }
+
+  return {
+    value,
+    errors: Object.keys(errors).length > 0 ? errors : null,
+  };
+}
