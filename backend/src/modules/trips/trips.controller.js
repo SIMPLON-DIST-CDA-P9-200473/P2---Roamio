@@ -18,3 +18,11 @@ export async function createTrip(req, res) {
 
     res.status(201).json(result);
 }
+
+// TRIP-02: the user can only ever see their own trips (id taken from the session).
+export async function listTrips(req, res) {
+    const trips = await tripsService.listTrips(req.user.user_id);
+
+    // An empty array (not 404) when there is no trip: the front shows its empty state.
+    res.status(200).json(trips);
+}
