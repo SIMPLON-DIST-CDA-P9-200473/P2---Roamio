@@ -7,10 +7,17 @@
  */
 
 // Columns sent back to the client. trip_duration is computed by PostgreSQL.
-const TRIP_COLUMNS = `
-    trip_id, trip_name, trip_destination, trip_description,
-    trip_start_date, trip_end_date, trip_duration, trip_currency,
-    budget_total_amount, trip_created_at, created_by`;
+const TRIP_FIELDS = [
+    'trip_id', 'trip_name', 'trip_destination', 'trip_description',
+    'trip_start_date', 'trip_end_date', 'trip_duration', 'trip_currency',
+    'budget_total_amount', 'trip_created_at', 'created_by',
+];
+
+// With a JOIN, columns must be prefixed by the table alias (t.trip_id):
+// trip_id exists in both trip and participation, PostgreSQL would call it ambiguous.
+const tripColumns = (alias) => TRIP_FIELDS.map((field) => (alias ? `${alias}.${field}` : field)).join(', ');
+
+const TRIP_COLUMNS = tripColumns();
 
 export async function insertTrip(db, trip, userId) {
     const { rows } = await db.query(
@@ -43,4 +50,22 @@ export async function insertOrganizerParticipation(db, tripId, userId) {
         [tripId, userId],
     );
     return rows[0];
+}
+
+/**
+ * TRIP-02: trips the user organizes or has joined, with their role.
+ * Only `accepted` participations: pending and declined invitations are left out
+ * (pending ones are listed by MEMBER-02).
+ */
+export async function findTripsByUser(db, userId) {
+    const { rows } = await db.query(
+        `SELECT ${tripColumns('t')}, p.trip_role
+        FROM trip t
+        JOIN participation p ON p.trip_id = t.trip_id
+        WHERE p.user_id = $1
+          AND p.invitation_status = 'accepted'
+        ORDER BY t.trip_start_date ASC, t.trip_name ASC`,
+        [userId],
+    );
+    return rows;
 }

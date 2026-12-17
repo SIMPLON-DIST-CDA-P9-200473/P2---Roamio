@@ -10,4 +10,7 @@ router.use(requireAuth);
 // TRIP-01 - Create a trip
 router.post('/', tripsController.createTrip);
 
+// TRIP-02 - List my trips
+router.get('/', tripsController.listTrips);
+
 export default router;
