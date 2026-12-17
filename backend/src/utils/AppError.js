@@ -17,3 +17,6 @@ export const validationError = (fields) =>
 
 export const unauthorized = () =>
     new AppError(401, 'UNAUTHORIZED', 'Authentification requise.');
+
+export const invalidCredentials = () =>
+    new AppError(401, 'INVALID_CREDENTIALS', 'E-mail ou mot de passe incorrect.');
