@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt';
 import * as authRepository from './auth.repository.js';
 import jwt from 'jsonwebtoken';
 import { invalidCredentials } from '../../utils/AppError.js';
+import { AppError } from '../../utils/AppError.js';
 
 export async function register(memberData) {
     const existingMember = await authRepository.findMemberByEmail(
@@ -9,10 +10,7 @@ export async function register(memberData) {
     );
 
     if (existingMember) {
-        const error = new Error('Cette adresse e-mail est déjà utilisée.');
-        error.status = 409;
-        error.code = 'CONFLICT';
-        throw error;
+        throw new AppError(409, 'CONFLICT', 'Cette adresse e-mail est déjà utilisée.');
     }
 
     const password_hash = await bcrypt.hash(memberData.password, 12);
