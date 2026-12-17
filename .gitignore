@@ -24,3 +24,5 @@ cypress/downloads/
 # Logs
 *.log
 npm-debug.log*
+
+.vscode/settings.json
