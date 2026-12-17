@@ -1,10 +1,25 @@
 import { Router} from 'express';
-import { register } from './auth.controller.js';
-import { login } from './auth.controller.js';
+import { register , login } from './auth.controller.js';
+import rateLimit from 'express-rate-limit';
 
 const router = Router();
 
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: 5,                 // 5 requêtes par fenêtre
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => {
+        res.status(429).json({
+            error: {
+                code: 'TOO_MANY_REQUESTS',
+                message: 'Trop de tentatives. Réessaie dans 15 minutes.',
+            },
+        });
+    },
+});
+
 router.post('/register', register);
-router.post('/login', login);
+router.post('/login',  loginLimiter , login);
 
 export default router;
