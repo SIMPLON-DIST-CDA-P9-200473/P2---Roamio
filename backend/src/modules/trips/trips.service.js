@@ -35,3 +35,11 @@ export async function createTrip(tripData, userId) {
         client.release(brokenConnection);
     }
 }
+
+/**
+ * TRIP-02: list the trips of the logged-in user.
+ * A single read query: no transaction needed, pool.query is enough.
+ */
+export async function listTrips(userId) {
+    return tripsRepository.findTripsByUser(pool, userId);
+}
