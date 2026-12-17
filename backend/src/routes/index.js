@@ -1,5 +1,6 @@
 import authRoutes from '../modules/auth/auth.routes.js';
 import { Router } from 'express';
+import tripsRoutes from '../modules/trips/trips.routes.js';
 
 const router = Router();
 
@@ -11,5 +12,6 @@ router.get('/health', (req, res) => {
 });
 
 router.use('/auth', authRoutes);
+router.use('/trips', tripsRoutes);
 
 export default router;
