@@ -1,9 +1,12 @@
 import 'dotenv/config';
-
 import app from './app.js';
 import { pool } from './config/database.js';
 
 const PORT = process.env.PORT || 3000;
+
+if (!process.env.JWT_SECRET) {
+  throw new Error("Configuration manquante : JWT_SECRET doit être défini.");
+}
 
 async function startServer() {
     try {

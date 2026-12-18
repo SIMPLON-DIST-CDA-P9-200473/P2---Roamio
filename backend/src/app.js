@@ -2,10 +2,12 @@ import express from 'express';
 import apiRoutes from './routes/index.js';
 import { devAuth } from './middlewares/devAuth.js';
 import { errorHandler } from './middlewares/errorHandler.js';
+import cookieParser from 'cookie-parser';
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 // TEMPORARY: fake authentication until the AUTH module is merged.
 // Explicit opt-in: off unless ENABLE_DEV_AUTH=true, so a deployment is safe by default.
